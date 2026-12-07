@@ -26,7 +26,7 @@ The intended users are friends, roommates, family members, partners, or anyone w
 
 The relations diagram shows the relationships, entities, attributes, and business rules. Additionally, this ERD shows the normalization concepts.
 
-![Meal Picker Relations](images/ERD_Oct19.png)
+![Meal Picker Relations](../images/ERD_Oct19.png)
 
 ## Business Rules
 

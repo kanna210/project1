@@ -3,23 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles/">
+    <link rel="stylesheet" href="styles/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <script src="user.js" defer></script>
+    <script src="scripts/user.js" defer></script>
     <title>Login</title>
 </head>
 <body>
     <nav>
-        <a href="register.html">Register</a>
-        <a href="login.html">Login</a>
-        <a href="items.html">Items</a>
+        <a href="register.html" class="nav-button">Register</a>
+        <a href="items.html" class="nav-button">Meal Picker</a>
     </nav>
 
     <h1>Login <i class="fa-solid fa-unlock-keyhole"></i></h1>
 
     <form id="loginForm">
-        <label for="email">Email</label>
-        <input type="email" placeholder="Enter Email" name="email" id="email" required>
+        <label for="username">Username</label>
+        <input type="text" placeholder="Enter username" name="username" id="username" required>
 
         <label for="password">Password</label>
         <input type="password" placeholder="Enter Password" name="password" id="password" required>

@@ -2,7 +2,7 @@
 
 ## Project Description
 
-Meal Picker is a web application that helps friends, roommates, family, partners etc decide what to eat by voting on different meal options.
+Meal Picker is a web application that helps friends, roommates, family, partners etc decide what to eat by adding, deleting and crossing out meal options together.
 
 ## Purpose
 
@@ -14,16 +14,17 @@ The intended users are friends, roommates, family members, partners, or anyone w
 
 ## Features
 
-- Register and log in
+- Register and log in.
+- Allow multiple people to login to share the same account.
+- Update account
+- Delete account
 - Add meal ideas
 - Delete meal ideas
 - Cross out meal ideas
-- Vote for meal ideas
-- Randomly select a meal from the voted meal ideas
 
 ## Relations Diagram
 
-The relations diagram shows the relationships, entities, attributes, and business rules. Additionally, this ERD shows the normalization concepts to reflect the lecture contents from Lecture 6.
+The relations diagram shows the relationships, entities, attributes, and business rules. Additionally, this ERD shows the normalization concepts.
 
 ![Meal Picker Relations](images/ERD_Oct19.png)
 
@@ -32,17 +33,8 @@ The relations diagram shows the relationships, entities, attributes, and busines
 ### USER and MEAL
 
 - A USER may add any number of MEALS.
-- Each MEAL must be added by exactly one USER.
+- Each MEAL must be added by exactly one USER. (USER is considered one user when logging in with same username and password, but multiple people can login and use the same account. In this case, even if multiple people use it, USER is considered one.)
 
-### USER and VOTE
-
-- A USER may vote any number of VOTES.
-- Each VOTE must be cast by exactly one USER.
-
-### MEAL and VOTE
-
-- A MEAL may receive any number of VOTES.
-- Each VOTE must be associated with exactly one MEAL.
 
 ## Database Implementation
 
@@ -52,8 +44,7 @@ MySQL was used as the relational database management system for this project.
 
 ### Tables
 
-Two related tables were implemented for this assignment:
-Later, I am planning to add VOTE entity.
+Two related tables were implemented for this assignment
 
 **1. User**
 
@@ -90,3 +81,81 @@ The SQL statements used to create the database and tables are in [`schema.sql`](
 - [Table Creation and Definitions](database/screenshots/table_creation.png)
 - [Creation Statements](database/screenshots/creation_statements.png)
 - [SHOW TABLES Output](database/screenshots/show_tables.png)
+
+## Project Setup and Execution
+
+Follow these steps to run the Meal Picker application.
+
+### 1. Software
+
+Install the following software:
+
+- Node.js
+- MySQL Community Server
+- Visual Studio Code
+- MySQL Workbench
+- Postman
+
+### 2. Clone the Repository
+
+Clone the GitHub repository and open the project folder in Visual Studio Code.
+
+### 3. Install Dependencies
+
+Open the terminal in the project root directory and run:
+npm install
+
+This installs the dependencies listed in `package.json`.
+
+### 4. Set Up the Database
+
+1. Open MySQL Workbench.
+2. Create a database named `meal_picker`.
+3. Open `schema.sql` and execute the SQL statements to create the required tables.
+
+The application uses MySQL to store user accounts and meal ideas.
+
+### 5. Configure Environment Variables
+
+Create a `.env` file in the project root directory.
+
+Add the following variables and replace the placeholder values with your local MySQL credentials:
+
+```env
+PORT=3000
+MYSQL_HOST=localhost
+MYSQL_USERNAME=root
+MYSQL_PSWD=your_mysql_password
+MYSQL_DB=meal_picker
+```
+
+**Note:** The `.env` file contains local database credentials and should not be uploaded to GitHub.
+
+### 6. Start the Backend Server
+
+In the VS Code terminal, run:
+npm run dev
+
+The server should start on port 3000.
+
+### 7. Open the Frontend
+
+1. Open the `public` folder in Visual Studio Code.
+2. Open `login.html`.
+3. Right-click the file and select **Open with Live Server**.
+4. The Meal Picker login page should open in your browser.
+
+You can now register an account, log in, and start adding and managing meal ideas.
+
+
+## Future Work and Enhancements
+
+Originally, I planned to include a voting feature so users could vote for their favorite meal ideas. However, I decided to simplify the project and focus on the core CRUD functionality.
+
+In the future, I would like to add the following features:
+
+- Allow users to create a separate room to share with people to select a meal.
+- Allow users to vote for meal ideas.
+- Randomly select a meal from the available options.
+- Allow users to leave comments such as "I don't want pasta today". 
+- Add sound effect and moving animation and character to make it more interactive and enjoyable.

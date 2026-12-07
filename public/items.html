@@ -5,20 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <script src="meal.js" defer></script>
+    <script src="scripts/meal.js" defer></script>
     <title>Items</title>
 </head>
-<body>
+<body class="items-page">
 
-    <nav>
-        <a href="register.html">Register</a>
-        <a href="login.html">Login</a>
-        <a href="items.html">Items</a>
+    <button onclick="deleteAccount()">Delete Account</button>
+
+    <nav class="nav-links">
+        <a href="register.html" class="nav-button">Register</a>
+        <a href="login.html" class="nav-button">Login</a>
     </nav>
 
 
     <h1></i>Meal Picker <i class="fa-solid fa-utensils"></i></h1> 
-    <img src="images/plate.jpg" alt="plate picture">
 
     <form id="mealForm">
         <label for="meal">Meal Idea</label>
@@ -26,6 +26,9 @@
 
         <button type="submit">Add meal</button>
     </form>
+
+    <h2>My Meal Ideas</h2>
+    <ul id="mealList"></ul>
     
 </body>
 </html>

@@ -5,14 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <script src="user.js" defer></script>
+    <script src="scripts/user.js" defer></script>
     <title>Register</title>
 </head>
 <body>
     <nav>
-        <a href="register.html">Register</a>
-        <a href="login.html">Login</a>
-        <a href="items.html">Items</a>
+        <a href="login.html" class="nav-button">Login</a>
+        <a href="items.html" class="nav-button">Meal Picker</a>
     </nav>
     
     <h1>Register <i class="fa-solid fa-address-card"></i></h1>
@@ -23,6 +22,9 @@
 
         <label for="last-name"><b>Last Name</b></label>
         <input type="text" placeholder="Enter Last Name" name="last-name" id="last-name" required>
+
+        <label for="username"><b>Username</b></label>
+        <input type="text" placeholder="Enter Username" name="username" id="username" required>
 
         <label for="email"><b>Email</b></label>
         <input type="email" placeholder="Enter Email" name="email" id="email" required>

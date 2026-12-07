@@ -67,4 +67,34 @@ async function getAllUsers() {
     return await con.query(sql)
 }
 
-module.exports = { getAllUsers, register, login }
+// DELETE Delete account
+async function deleteUser(userID) {
+    let sql = `
+        DELETE FROM Meal
+        WHERE userID = ?
+    `;
+    await con.query(sql, [userID]);
+
+    sql = `
+        DELETE FROM User
+        WHERE userID = ?
+    `;
+    return await con.query(sql, [userID]);
+}
+
+// UPDATE Update user information
+async function updateUser(userID, user) {
+    let sql = `
+        UPDATE User
+        SET firstName = ?, lastName = ?
+        WHERE userID = ?
+    `;
+
+    return await con.query(sql, [
+        user.firstName,
+        user.lastName,
+        userID
+    ]);
+}
+
+module.exports = { getAllUsers, register, login, deleteUser,updateUser }

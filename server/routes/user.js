@@ -31,4 +31,27 @@ router
     }
 })
 
+// UPDATE Update user account
+.put('/update/:userID', async (req, res) => {
+    try {
+        const result = await User.updateUser(
+            req.params.userID,
+            req.body
+        );
+        res.send({ message: "User updated successfully!" });
+    } catch(err) {
+        res.status(500).send({ message: err.message });
+    }
+})
+
+// DELETE Delete account
+router.delete('/delete/:userID', async (req, res) => {
+    try {
+        const result = await User.deleteUser(req.params.userID);
+        res.send({ message: "Account deleted successfully!" });
+    } catch (error) {
+        res.status(500).send(error);
+    }
+});
+
 module.exports = router

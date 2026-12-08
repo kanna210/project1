@@ -24,9 +24,9 @@ The intended users are friends, roommates, family members, partners, or anyone w
 
 ## Relations Diagram
 
-The relations diagram shows the relationships, entities, attributes, and business rules. Additionally, this ERD shows the normalization concepts.
+The relations diagram shows the relationships, entities, attributes, and business rules. Additionally, this ERD shows the normalization concepts. (modified)
 
-![Meal Picker Relations](public/images/ERD_Oct19.png)
+![Meal Picker Relations](public/images/ERD_Dec7.png)
 
 ## Business Rules
 
@@ -150,12 +150,15 @@ You can now register an account, log in, and start adding and managing meal idea
 
 ## Future Work and Enhancements
 
-Originally, I planned to include a voting feature so users could vote for their favorite meal ideas. However, I decided to simplify the project and focus on the core CRUD functionality.
+Originally, I planned to include a voting feature so users could vote for their favorite meal ideas. However, I decided to simplify the project and focus on learning the core CRUD functionality. This simplified version can still let users add, delete and cross out meal ideas.
 
 In the future, I would like to add the following features:
 
 - Allow users to create a separate room to share with people to select a meal.
 - Allow users to vote for meal ideas.
+- Allow users to choose two modes, exclude meal ideas that do not have votes from all of users or leave them if it has at least one vote.
+- Allow users to sort from most votes to least
 - Randomly select a meal from the available options.
 - Allow users to leave comments such as "I don't want pasta today". 
+- Allow users put stickers such as "vegan", "quick", "high protein"
 - Add sound effect and moving animation and character to make it more interactive and enjoyable.
